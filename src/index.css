@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Light Theme Tokens */
+    --brand-orange: #E95420;
+    --brand-orange-hover: #D44716;
+    --brand-orange-soft: rgba(233, 84, 32, 0.12);
+    --brand-aubergine: #77216F;
+    --brand-aubergine-deep: #2C001E;
+
+    --bg-canvas: #F6F5F4;
+    --bg-surface: #FFFFFF;
+    --bg-surface-subtle: #FAF9F8;
+    --bg-surface-hover: #F1EFED;
+    --bg-sidebar: #2C001E;
+    --bg-sidebar-hover: rgba(255, 255, 255, 0.08);
+    --bg-sidebar-active: rgba(233, 84, 32, 0.22);
+
+    --text-primary: #242424;
+    --text-secondary: #666666;
+    --text-muted: #8C8885;
+    --text-on-dark: #F7F7F7;
+    --text-on-accent: #FFFFFF;
+
+    --border-default: #DEDAD6;
+    --border-strong: #C9C3BE;
+    --border-sidebar: rgba(255, 255, 255, 0.12);
+
+    --status-success: #2E8B57;
+    --status-success-bg: rgba(46, 139, 87, 0.12);
+    --status-warning: #E5A000;
+    --status-warning-bg: rgba(229, 160, 0, 0.14);
+    --status-danger: #C01C28;
+    --status-danger-bg: rgba(192, 28, 40, 0.12);
+    --status-info: #3584E4;
+    --status-info-bg: rgba(53, 132, 228, 0.12);
+
+    --shadow-sm: 0 1px 2px rgba(36, 36, 36, 0.05);
+    --shadow-md: 0 4px 12px rgba(36, 36, 36, 0.08);
+    --shadow-lg: 0 10px 28px rgba(36, 36, 36, 0.12);
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+  }
+
+  .dark {
+    /* Dark Theme Tokens */
+    --brand-orange: #E95420;
+    --brand-orange-hover: #F06837;
+    --brand-orange-soft: rgba(233, 84, 32, 0.18);
+    --brand-aubergine: #9E3A94;
+    --brand-aubergine-deep: #1E0014;
+
+    --bg-canvas: #1E1E1E;
+    --bg-surface: #282828;
+    --bg-surface-subtle: #232323;
+    --bg-surface-hover: #323232;
+    --bg-sidebar: #180312;
+    --bg-sidebar-hover: rgba(255, 255, 255, 0.07);
+    --bg-sidebar-active: rgba(233, 84, 32, 0.24);
+
+    --text-primary: #F2F0EE;
+    --text-secondary: #B5B0AC;
+    --text-muted: #8A8580;
+    --text-on-dark: #F7F7F7;
+    --text-on-accent: #FFFFFF;
+
+    --border-default: #3D3B39;
+    --border-strong: #524F4C;
+    --border-sidebar: rgba(255, 255, 255, 0.1);
+
+    --status-success: #3DB474;
+    --status-success-bg: rgba(61, 180, 116, 0.16);
+    --status-warning: #F5B82E;
+    --status-warning-bg: rgba(245, 184, 46, 0.16);
+    --status-danger: #E04B56;
+    --status-danger-bg: rgba(224, 75, 86, 0.16);
+    --status-info: #589EF0;
+    --status-info-bg: rgba(88, 158, 240, 0.16);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  * {
+    border-color: var(--border-default);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-orange);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Tabular numbers for financial & stock tables */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Print stylesheet for POs, Invoices, Receives, and Reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-container {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+}
